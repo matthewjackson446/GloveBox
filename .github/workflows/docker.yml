@@ -24,6 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm test
 
   # Each architecture builds on its own native runner. Node 22 crashes under
   # QEMU emulation ("Illegal instruction"), so arm64 can't be cross-built on x86.
