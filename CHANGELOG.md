@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Import from LubeLogger:** moving across? On a vehicle's page, **Import** takes the CSV files LubeLogger exports for that vehicle (Service, Repair, Upgrade, Odometer and Tax) and adds them to its service history and mileage log.
+  - **Preview first:** you see what will come in before anything is saved.
+  - **Works out the details:** it reads LubeLogger's dates and prices whichever way round its server wrote them (UK or US style, £ or $), converts kilometres if you need, and keeps notes, tags and extra fields. An extra field named Garage, Shop or Vendor becomes the garage.
+  - **Safe to repeat:** importing the same file twice won't add anything twice.
+  - **Not imported:** fuel, supplies, planner and equipment. LubeLogger can't export reminders, but your MOT and tax dates come from DVLA anyway.
+- **Road tax in service history:** a new **Road tax** type for history entries, counted under Road tax on the Costs page.
+
 ## v0.7.0
 
 - **Vehicle pictures:** every vehicle now has a picture on the dashboard and its page.

@@ -101,7 +101,7 @@ export function costSummary(userId: number): CostSummary {
 	const records = conn
 		.prepare(`SELECT vehicle_id, date, kind, cost FROM service_records WHERE vehicle_id IN (${qs}) AND cost IS NOT NULL`)
 		.all(...ids) as { vehicle_id: number; date: string; kind: string; cost: number }[];
-	for (const r of records) add(Number(r.date.slice(0, 4)), r.vehicle_id, r.kind === 'valet' || r.kind === 'other' ? 'other' : 'servicing', r.cost);
+	for (const r of records) add(Number(r.date.slice(0, 4)), r.vehicle_id, r.kind === 'tax' ? 'tax' : r.kind === 'valet' || r.kind === 'other' ? 'other' : 'servicing', r.cost);
 
 	// 2. Renewal periods: current values plus archived past periods.
 	type Period = { vehicle_id: number; type: string; start_date: string | null; due_date: string | null; cost: number };

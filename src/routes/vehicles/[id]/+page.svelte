@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { page } from '$app/state';
 	import Plate from '#lib/components/Plate.svelte';
 	import StatusDot from '#lib/components/StatusDot.svelte';
 	import StatusText from '#lib/components/StatusText.svelte';
@@ -24,6 +25,12 @@
 	const v = $derived(data.vehicle);
 	const canEdit = $derived(v.role !== 'viewer');
 	const isOwner = $derived(v.role === 'owner');
+
+	/** After a LubeLogger import: ?imported=<records>.<readings>.<duplicates> */
+	const imported = $derived.by(() => {
+		const m = page.url.searchParams.get('imported')?.match(/^(\d+)\.(\d+)\.(\d+)$/);
+		return m ? { records: Number(m[1]), readings: Number(m[2]), duplicates: Number(m[3]) } : null;
+	});
 
 	let photoBusy = $state(false);
 	/** Shrink big phone photos in the browser before uploading, then send the form. */
@@ -353,6 +360,15 @@
 
 <!-- Service history -->
 <section class="mt-12 scroll-mt-20" id="history">
+	{#if imported}
+		<p class="alert-success mb-4" role="status">
+			{#if !imported.records && !imported.readings}
+				Nothing new to import: all {imported.duplicates} entries were already here.
+			{:else}
+				Imported {imported.records} history entr{imported.records === 1 ? 'y' : 'ies'} and {imported.readings} mileage reading{imported.readings === 1 ? '' : 's'}{imported.duplicates ? `. ${imported.duplicates} were already here, so they were skipped` : ''}.
+			{/if}
+		</p>
+	{/if}
 	<div class="flex flex-wrap items-end justify-between gap-3">
 		<div>
 			<h2 class="section-title">Service history</h2>
@@ -362,7 +378,12 @@
 				</p>
 			{/if}
 		</div>
-		{#if canEdit}<a href="/vehicles/{v.id}/history/new" class="btn-secondary">+ Add work</a>{/if}
+		{#if canEdit}
+			<div class="flex flex-wrap gap-2">
+				<a href="/vehicles/{v.id}/import" class="btn-ghost" title="Bring this vehicle’s history across from LubeLogger CSV exports">Import</a>
+				<a href="/vehicles/{v.id}/history/new" class="btn-secondary">+ Add work</a>
+			</div>
+		{/if}
 	</div>
 	{#if data.records.length}
 		<ol class="card mt-3 divide-y divide-zinc-100 dark:divide-zinc-800">
