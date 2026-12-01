@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.7.0
 
 - **Vehicle pictures:** every vehicle now has a picture on the dashboard and its page.
   - **Your own photo:** tap **Add a photo** on the vehicle page, or **Use as photo** on any photo in its documents. Big phone photos are shrunk before uploading. It's also on the front of the sale pack.
