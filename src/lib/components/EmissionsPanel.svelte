@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { cleanAir, taxBand, type CleanAirVerdict } from '$lib/emissions';
-	import { formatMoney } from '$lib/format';
-	import type { Vehicle } from '$lib/types';
+	import { cleanAir, taxBand, type CleanAirVerdict } from '#lib/emissions.js';
+	import { formatMoney } from '#lib/format.js';
+	import type { Vehicle } from '#lib/types.js';
 
 	let {
 		vehicle,

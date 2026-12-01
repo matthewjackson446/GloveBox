@@ -6,9 +6,9 @@ import {
 	isValidEmail,
 	normaliseEmail,
 	verifyPassword
-} from '$lib/server/auth';
-import { db } from '$lib/server/db';
-import { bad, ok, text, values } from '$lib/server/form';
+} from '#lib/server/auth.js';
+import { db } from '#lib/server/db.js';
+import { bad, ok, text, values } from '#lib/server/form.js';
 import {
 	createChannel,
 	deleteChannel,
@@ -18,11 +18,11 @@ import {
 	parseChannelForm,
 	setChannelEnabled,
 	summarise
-} from '$lib/server/notify/channels';
-import { DAY_CHOICES, buildMessage, parseDays, pendingReminders } from '$lib/server/notify/reminders';
-import { getSmtp, publicUrl } from '$lib/server/settings';
-import { calendarToken, disableCalendar, resetCalendarToken } from '$lib/server/calendar';
-import { appVersion } from '$lib/server/version';
+} from '#lib/server/notify/channels.js';
+import { DAY_CHOICES, buildMessage, parseDays, pendingReminders } from '#lib/server/notify/reminders.js';
+import { getSmtp, publicUrl } from '#lib/server/settings.js';
+import { calendarToken, disableCalendar, resetCalendarToken } from '#lib/server/calendar.js';
+import { appVersion } from '#lib/server/version.js';
 import {
 	beginSetup,
 	checkSecondFactor,
@@ -34,8 +34,8 @@ import {
 	regenerateRecovery,
 	totpState,
 	verifyCode
-} from '$lib/server/totp';
-import type { Contact } from '$lib/types';
+} from '#lib/server/totp.js';
+import type { Contact } from '#lib/types.js';
 import type { Actions, PageServerLoad } from './$types';
 
 interface ReminderPrefs {

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { formatTimestamp } from '$lib/format';
+	import { formatTimestamp } from '#lib/format.js';
 
 	let { class: className = '' }: { class?: string } = $props();
 

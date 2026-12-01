@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { formatDate, formatTimestamp } from '$lib/format';
-	import type { MotAdvisory } from '$lib/types';
+	import { formatDate, formatTimestamp } from '#lib/format.js';
+	import type { MotAdvisory } from '#lib/types.js';
 
 	let {
 		advisories,

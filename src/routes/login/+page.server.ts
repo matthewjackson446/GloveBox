@@ -10,9 +10,9 @@ import {
 	recordFailedLogin,
 	setSessionCookie,
 	verifyPassword
-} from '$lib/server/auth';
-import { text } from '$lib/server/form';
-import { PENDING_COOKIE, startPending } from '$lib/server/totp';
+} from '#lib/server/auth.js';
+import { text } from '#lib/server/form.js';
+import { PENDING_COOKIE, startPending } from '#lib/server/totp.js';
 import type { Actions, PageServerLoad } from './$types';
 
 /** Only allow same-site relative redirects after login. */

@@ -1,4 +1,4 @@
-import { listArchivedVehicles } from '$lib/server/vehicles';
+import { listArchivedVehicles } from '#lib/server/vehicles.js';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => ({

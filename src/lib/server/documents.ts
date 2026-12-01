@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, rm, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { DocumentRow } from '$lib/types';
+import type { DocumentRow } from '#lib/types.js';
 import { dataDir, db } from './db';
 
 /** Uploaded files live in <DATA_DIR>/documents/<vehicleId>/<uuid>.<ext>, i.e. in /config with the database. */

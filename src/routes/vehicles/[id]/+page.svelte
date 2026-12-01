@@ -1,21 +1,21 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Plate from '$lib/components/Plate.svelte';
-	import StatusDot from '$lib/components/StatusDot.svelte';
-	import StatusText from '$lib/components/StatusText.svelte';
-	import { formatDate, formatMiles, formatMoney, formatTimestamp, telHref, vehicleName, websiteHref } from '$lib/format';
-	import type { MotDefect } from '$lib/types';
-	import { CORE_TYPES, ITEM_TYPES, ITEM_TYPE_ORDER, isRenewable, itemTitle } from '$lib/items';
-	import { compareStates, itemState, todayISO } from '$lib/status';
-	import DocumentList from '$lib/components/DocumentList.svelte';
-	import UploadForm from '$lib/components/UploadForm.svelte';
-	import { milesPerYear, projectMileageDate, recordKindLabel } from '$lib/history';
-	import IntervalBar from '$lib/components/IntervalBar.svelte';
-	import AdvisoryList from '$lib/components/AdvisoryList.svelte';
-	import EmissionsPanel from '$lib/components/EmissionsPanel.svelte';
-	import { monthName } from '$lib/emissions';
-	import { intervalProgress } from '$lib/progress';
-	import type { DocumentRow } from '$lib/types';
+	import Plate from '#lib/components/Plate.svelte';
+	import StatusDot from '#lib/components/StatusDot.svelte';
+	import StatusText from '#lib/components/StatusText.svelte';
+	import { formatDate, formatMiles, formatMoney, formatTimestamp, telHref, vehicleName, websiteHref } from '#lib/format.js';
+	import type { MotDefect } from '#lib/types.js';
+	import { CORE_TYPES, ITEM_TYPES, ITEM_TYPE_ORDER, isRenewable, itemTitle } from '#lib/items.js';
+	import { compareStates, itemState, todayISO } from '#lib/status.js';
+	import DocumentList from '#lib/components/DocumentList.svelte';
+	import UploadForm from '#lib/components/UploadForm.svelte';
+	import { milesPerYear, projectMileageDate, recordKindLabel } from '#lib/history.js';
+	import IntervalBar from '#lib/components/IntervalBar.svelte';
+	import AdvisoryList from '#lib/components/AdvisoryList.svelte';
+	import EmissionsPanel from '#lib/components/EmissionsPanel.svelte';
+	import { monthName } from '#lib/emissions.js';
+	import { intervalProgress } from '#lib/progress.js';
+	import type { DocumentRow } from '#lib/types.js';
 
 	let { data, form } = $props();
 

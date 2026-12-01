@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import type { Vehicle } from '$lib/types';
-	import { VEHICLE_CLASSES } from '$lib/emissions';
+	import type { Vehicle } from '#lib/types.js';
+	import { VEHICLE_CLASSES } from '#lib/emissions.js';
 
 	let {
 		vehicle,

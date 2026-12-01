@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { formatDate } from '$lib/format';
-	import KeyGuide from '$lib/components/KeyGuide.svelte';
-	import { DVLA_GUIDE, DVSA_GUIDE } from '$lib/lookupGuide';
+	import { formatDate } from '#lib/format.js';
+	import KeyGuide from '#lib/components/KeyGuide.svelte';
+	import { DVLA_GUIDE, DVSA_GUIDE } from '#lib/lookupGuide.js';
 
 	let { data, form } = $props();
 

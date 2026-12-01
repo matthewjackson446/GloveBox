@@ -1,6 +1,6 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from 'node:crypto';
 import type { RequestEvent } from '@sveltejs/kit';
-import type { SessionUser } from '$lib/types';
+import type { SessionUser } from '#lib/types.js';
 import { db } from './db';
 
 /* ---------- passwords (scrypt, built into Node — no native deps) ---------- */

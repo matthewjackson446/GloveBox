@@ -1,8 +1,8 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { text, values } from '$lib/server/form';
-import { lookupRegistration, lookupsConfigured, syncVehicle } from '$lib/server/lookup/sync';
-import { db } from '$lib/server/db';
-import { createVehicle, readVehicleForm } from '$lib/server/vehicles';
+import { text, values } from '#lib/server/form.js';
+import { lookupRegistration, lookupsConfigured, syncVehicle } from '#lib/server/lookup/sync.js';
+import { db } from '#lib/server/db.js';
+import { createVehicle, readVehicleForm } from '#lib/server/vehicles.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => ({ lookupsEnabled: lookupsConfigured() });

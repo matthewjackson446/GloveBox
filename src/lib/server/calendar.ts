@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
-import { ITEM_TYPES, itemTitle } from '$lib/items';
-import type { DriverItem, DueItem } from '$lib/types';
-import { DRIVER_ITEM_TYPES, driverItemTitle } from '$lib/drivers';
+import { ITEM_TYPES, itemTitle } from '#lib/items.js';
+import type { DriverItem, DueItem } from '#lib/types.js';
+import { DRIVER_ITEM_TYPES, driverItemTitle } from '#lib/drivers.js';
 import { db } from './db';
 import { publicUrl } from './settings';
 

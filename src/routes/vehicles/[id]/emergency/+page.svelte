@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Plate from '$lib/components/Plate.svelte';
-	import OfflineStatus from '$lib/components/OfflineStatus.svelte';
-	import { formatDate, formatMoney, telHref, vehicleName } from '$lib/format';
-	import { ITEM_TYPES, itemTitle } from '$lib/items';
-	import { todayISO } from '$lib/status';
+	import Plate from '#lib/components/Plate.svelte';
+	import OfflineStatus from '#lib/components/OfflineStatus.svelte';
+	import { formatDate, formatMoney, telHref, vehicleName } from '#lib/format.js';
+	import { ITEM_TYPES, itemTitle } from '#lib/items.js';
+	import { todayISO } from '#lib/status.js';
 
 	let { data } = $props();
 	const v = $derived(data.vehicle);

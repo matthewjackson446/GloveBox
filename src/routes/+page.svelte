@@ -1,14 +1,14 @@
 <script lang="ts">
-	import Plate from '$lib/components/Plate.svelte';
-	import StatusDot from '$lib/components/StatusDot.svelte';
-	import StatusText from '$lib/components/StatusText.svelte';
-	import { formatDate, formatMiles, vehicleName } from '$lib/format';
-	import IntervalBar from '$lib/components/IntervalBar.svelte';
-	import { CORE_TYPES, ITEM_TYPES, isRenewable, itemTitle } from '$lib/items';
-	import { intervalProgress } from '$lib/progress';
-	import { compareStates, itemState, worst, type ItemState } from '$lib/status';
-	import { DRIVER_ITEM_TYPES, driverItemTitle } from '$lib/drivers';
-	import PersonBadge from '$lib/components/PersonBadge.svelte';
+	import Plate from '#lib/components/Plate.svelte';
+	import StatusDot from '#lib/components/StatusDot.svelte';
+	import StatusText from '#lib/components/StatusText.svelte';
+	import { formatDate, formatMiles, vehicleName } from '#lib/format.js';
+	import IntervalBar from '#lib/components/IntervalBar.svelte';
+	import { CORE_TYPES, ITEM_TYPES, isRenewable, itemTitle } from '#lib/items.js';
+	import { intervalProgress } from '#lib/progress.js';
+	import { compareStates, itemState, worst, type ItemState } from '#lib/status.js';
+	import { DRIVER_ITEM_TYPES, driverItemTitle } from '#lib/drivers.js';
+	import PersonBadge from '#lib/components/PersonBadge.svelte';
 
 	let { data } = $props();
 

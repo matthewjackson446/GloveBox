@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Plate from '$lib/components/Plate.svelte';
-	import { formatDate, formatMoney } from '$lib/format';
-	import { ITEM_TYPES, itemTitle } from '$lib/items';
+	import Plate from '#lib/components/Plate.svelte';
+	import { formatDate, formatMoney } from '#lib/format.js';
+	import { ITEM_TYPES, itemTitle } from '#lib/items.js';
 
 	let { data, form } = $props();
 

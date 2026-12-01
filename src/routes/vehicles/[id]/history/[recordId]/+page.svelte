@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import DocumentList from '$lib/components/DocumentList.svelte';
-	import Plate from '$lib/components/Plate.svelte';
-	import RecordForm from '$lib/components/RecordForm.svelte';
+	import DocumentList from '#lib/components/DocumentList.svelte';
+	import Plate from '#lib/components/Plate.svelte';
+	import RecordForm from '#lib/components/RecordForm.svelte';
 
 	let { data, form } = $props();
 </script>

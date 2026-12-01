@@ -1,7 +1,7 @@
-import { RECORD_KINDS } from '$lib/history';
-import type { LastService } from '$lib/progress';
-import { todayISO } from '$lib/status';
-import type { DueItem, ItemHistory, MileageReading, MotTest, ServiceRecord } from '$lib/types';
+import { RECORD_KINDS } from '#lib/history.js';
+import type { LastService } from '#lib/progress.js';
+import { todayISO } from '#lib/status.js';
+import type { DueItem, ItemHistory, MileageReading, MotTest, ServiceRecord } from '#lib/types.js';
 import { db } from './db';
 import { date, int, money, text } from './form';
 

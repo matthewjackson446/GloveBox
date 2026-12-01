@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import DocumentList from '$lib/components/DocumentList.svelte';
-	import ItemForm from '$lib/components/ItemForm.svelte';
-	import Plate from '$lib/components/Plate.svelte';
-	import PriceHistory from '$lib/components/PriceHistory.svelte';
-	import UploadForm from '$lib/components/UploadForm.svelte';
-	import { isItemType, isRenewable, itemTitle } from '$lib/items';
+	import DocumentList from '#lib/components/DocumentList.svelte';
+	import ItemForm from '#lib/components/ItemForm.svelte';
+	import Plate from '#lib/components/Plate.svelte';
+	import PriceHistory from '#lib/components/PriceHistory.svelte';
+	import UploadForm from '#lib/components/UploadForm.svelte';
+	import { isItemType, isRenewable, itemTitle } from '#lib/items.js';
 
 	let { data, form } = $props();
 	const title = $derived(itemTitle(data.item));

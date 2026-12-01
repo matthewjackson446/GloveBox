@@ -1,8 +1,8 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { values } from '$lib/server/form';
-import { ACCEPT, saveDocument } from '$lib/server/documents';
-import { createRecord, readRecordForm } from '$lib/server/history';
-import { requireVehicle } from '$lib/server/vehicles';
+import { values } from '#lib/server/form.js';
+import { ACCEPT, saveDocument } from '#lib/server/documents.js';
+import { createRecord, readRecordForm } from '#lib/server/history.js';
+import { requireVehicle } from '#lib/server/vehicles.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params, locals }) => ({

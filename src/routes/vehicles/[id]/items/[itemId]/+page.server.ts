@@ -1,9 +1,9 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { isItemType } from '$lib/items';
-import { ACCEPT, deleteDocument, listDocuments, saveDocument } from '$lib/server/documents';
-import { text, values } from '$lib/server/form';
-import { itemHistory } from '$lib/server/history';
-import { deleteItem, getItem, readItemForm, requireVehicle, updateItem } from '$lib/server/vehicles';
+import { isItemType } from '#lib/items.js';
+import { ACCEPT, deleteDocument, listDocuments, saveDocument } from '#lib/server/documents.js';
+import { text, values } from '#lib/server/form.js';
+import { itemHistory } from '#lib/server/history.js';
+import { deleteItem, getItem, readItemForm, requireVehicle, updateItem } from '#lib/server/vehicles.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params, locals }) => {

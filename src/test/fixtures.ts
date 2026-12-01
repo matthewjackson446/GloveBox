@@ -1,4 +1,4 @@
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db.js';
 
 /** Small helpers for putting rows in the test database. */
 

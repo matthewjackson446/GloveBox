@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { readFile } from 'node:fs/promises';
-import { documentPath, getDocument } from '$lib/server/documents';
-import { requireVehicle } from '$lib/server/vehicles';
+import { documentPath, getDocument } from '#lib/server/documents.js';
+import { requireVehicle } from '#lib/server/vehicles.js';
 import type { RequestHandler } from './$types';
 
 /** Serve an uploaded document to anyone who can view the vehicle. */

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { ITEM_FIELDS, ITEM_TYPES, type ItemField } from '$lib/items';
-	import type { DueItem } from '$lib/types';
+	import { ITEM_FIELDS, ITEM_TYPES, type ItemField } from '#lib/items.js';
+	import type { DueItem } from '#lib/types.js';
 
 	let {
 		type,

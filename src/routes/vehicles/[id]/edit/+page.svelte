@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import VehicleForm from '$lib/components/VehicleForm.svelte';
-	import { todayISO } from '$lib/status';
+	import VehicleForm from '#lib/components/VehicleForm.svelte';
+	import { todayISO } from '#lib/status.js';
 
 	const today = todayISO();
 

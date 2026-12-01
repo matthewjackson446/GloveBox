@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Plate from '$lib/components/Plate.svelte';
-	import { formatMoney, vehicleName } from '$lib/format';
+	import Plate from '#lib/components/Plate.svelte';
+	import { formatMoney, vehicleName } from '#lib/format.js';
 
 	let { data } = $props();
 

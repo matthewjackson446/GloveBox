@@ -5,11 +5,11 @@ import {
 	hashPassword,
 	isValidEmail,
 	normaliseEmail
-} from '$lib/server/auth';
-import { db } from '$lib/server/db';
-import { bad, ok, text, values } from '$lib/server/form';
-import { disable as disableTotp } from '$lib/server/totp';
-import type { UserRole } from '$lib/types';
+} from '#lib/server/auth.js';
+import { db } from '#lib/server/db.js';
+import { bad, ok, text, values } from '#lib/server/form.js';
+import { disable as disableTotp } from '#lib/server/totp.js';
+import type { UserRole } from '#lib/types.js';
 import type { Actions, PageServerLoad } from './$types';
 
 interface UserRow {

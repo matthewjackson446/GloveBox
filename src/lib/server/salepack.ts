@@ -5,11 +5,11 @@
  */
 import { readFile } from 'node:fs/promises';
 import { PDFDocument } from 'pdf-lib';
-import { formatDate, formatMoney, vehicleName } from '$lib/format';
-import { milesPerYear, recordKindLabel } from '$lib/history';
-import { monthName, taxBand } from '$lib/emissions';
-import { todayISO } from '$lib/status';
-import type { DocumentRow, MotAdvisory, MotDefect, MotTest, ServiceRecord, Vehicle } from '$lib/types';
+import { formatDate, formatMoney, vehicleName } from '#lib/format.js';
+import { milesPerYear, recordKindLabel } from '#lib/history.js';
+import { monthName, taxBand } from '#lib/emissions.js';
+import { todayISO } from '#lib/status.js';
+import type { DocumentRow, MotAdvisory, MotDefect, MotTest, ServiceRecord, Vehicle } from '#lib/types.js';
 import { db } from './db';
 import { documentPath, listDocuments } from './documents';
 import { listRecords, mileageHistory } from './history';

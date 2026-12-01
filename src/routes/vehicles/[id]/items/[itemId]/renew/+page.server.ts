@@ -1,9 +1,9 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { isRenewable } from '$lib/items';
-import { todayISO } from '$lib/status';
-import { values } from '$lib/server/form';
-import { addYear, itemHistory, readRenewForm, renewItem } from '$lib/server/history';
-import { getItem, requireVehicle } from '$lib/server/vehicles';
+import { isRenewable } from '#lib/items.js';
+import { todayISO } from '#lib/status.js';
+import { values } from '#lib/server/form.js';
+import { addYear, itemHistory, readRenewForm, renewItem } from '#lib/server/history.js';
+import { getItem, requireVehicle } from '#lib/server/vehicles.js';
 import type { Actions, PageServerLoad } from './$types';
 
 function load_(params: { id: string; itemId: string }, user: App.Locals['user']) {

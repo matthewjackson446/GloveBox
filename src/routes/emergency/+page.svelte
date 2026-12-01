@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Plate from '$lib/components/Plate.svelte';
-	import OfflineStatus from '$lib/components/OfflineStatus.svelte';
-	import { vehicleName } from '$lib/format';
+	import Plate from '#lib/components/Plate.svelte';
+	import OfflineStatus from '#lib/components/OfflineStatus.svelte';
+	import { vehicleName } from '#lib/format.js';
 
 	let { data } = $props();
 </script>

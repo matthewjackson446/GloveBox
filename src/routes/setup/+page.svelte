@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import AuthShell from '$lib/components/AuthShell.svelte';
+	import AuthShell from '#lib/components/AuthShell.svelte';
 
 	let { form } = $props();
 	let busy = $state(false);

@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db';
-import { listDocuments } from '$lib/server/documents';
-import { listRecords } from '$lib/server/history';
-import { requireVehicle } from '$lib/server/vehicles';
+import { db } from '#lib/server/db.js';
+import { listDocuments } from '#lib/server/documents.js';
+import { listRecords } from '#lib/server/history.js';
+import { requireVehicle } from '#lib/server/vehicles.js';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params, locals }) => {

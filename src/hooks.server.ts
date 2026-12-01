@@ -1,13 +1,14 @@
-import { error, redirect, type Handle, type ServerInit } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
-import { startScheduler } from '$lib/server/notify/scheduler';
+import { error, redirect } from '@sveltejs/kit';
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
+import { db } from '#lib/server/db.js';
+import { startScheduler } from '#lib/server/notify/scheduler.js';
 import {
 	SESSION_COOKIE,
 	clearSessionCookie,
 	setSessionCookie,
 	userCount,
 	validateSession
-} from '$lib/server/auth';
+} from '#lib/server/auth.js';
 
 // /calendar/<token> is authenticated by its secret token, since calendar apps can't sign in.
 const PUBLIC_PATHS = ['/login', '/setup', '/api/health', '/calendar'];

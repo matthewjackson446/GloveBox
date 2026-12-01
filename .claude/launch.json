@@ -32,6 +32,18 @@
 			}
 		},
 		{
+			"name": "glovebox-prod",
+			"runtimeExecutable": "node",
+			"runtimeArgs": ["build"],
+			"port": 5180,
+			"env": {
+				"PORT": "5180",
+				"DATA_DIR": "data",
+				"BODY_SIZE_LIMIT": "25M",
+				"GLOVEBOX_DISABLE_SCHEDULER": "true"
+			}
+		},
+		{
 			"name": "glovebox-demo",
 			"runtimeExecutable": "npm",
 			"runtimeArgs": ["run", "dev", "--", "--port", "5176", "--strictPort"],

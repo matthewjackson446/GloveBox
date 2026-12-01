@@ -1,8 +1,8 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { values } from '$lib/server/form';
-import { ACCEPT, deleteDocument, listDocuments, saveDocument } from '$lib/server/documents';
-import { deleteRecord, getRecord, readRecordForm, updateRecord } from '$lib/server/history';
-import { requireVehicle } from '$lib/server/vehicles';
+import { values } from '#lib/server/form.js';
+import { ACCEPT, deleteDocument, listDocuments, saveDocument } from '#lib/server/documents.js';
+import { deleteRecord, getRecord, readRecordForm, updateRecord } from '#lib/server/history.js';
+import { requireVehicle } from '#lib/server/vehicles.js';
 import type { Actions, PageServerLoad } from './$types';
 
 function load_(params: { id: string; recordId: string }, user: App.Locals['user']) {

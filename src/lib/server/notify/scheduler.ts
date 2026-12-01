@@ -1,4 +1,4 @@
-import { todayISO } from '$lib/status';
+import { todayISO } from '#lib/status.js';
 import { getSetting, reminderHour, setSettings } from '../settings';
 import { syncAllVehicles } from '../lookup/sync';
 import { runReminders } from './reminders';

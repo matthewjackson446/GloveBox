@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { createSession, isSecureRequest, setSessionCookie } from '$lib/server/auth';
-import { text } from '$lib/server/form';
-import { PENDING_COOKIE, checkSecondFactor, endPending, failPending, getPending } from '$lib/server/totp';
+import { createSession, isSecureRequest, setSessionCookie } from '#lib/server/auth.js';
+import { text } from '#lib/server/form.js';
+import { PENDING_COOKIE, checkSecondFactor, endPending, failPending, getPending } from '#lib/server/totp.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ cookies, locals }) => {
