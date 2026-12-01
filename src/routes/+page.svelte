@@ -113,7 +113,8 @@
 									{itemTitle(item)}
 								</a>
 								<p class="truncate text-xs text-zinc-500 dark:text-zinc-400">
-									{vehicleName(item.vehicle)}{#if item.due_date}{' · '}{formatDate(item.due_date)}{/if}{#if item.due_mileage != null}{item.due_date ? ' or ' : ' · '}{formatMiles(item.due_mileage)}{/if}
+									<!-- On phones the plate already says which vehicle, so the date gets the room. -->
+									<span class="hidden sm:inline">{vehicleName(item.vehicle)}{' · '}</span>{#if item.due_date}{formatDate(item.due_date)}{/if}{#if item.due_mileage != null}{item.due_date ? ' or ' : ''}{formatMiles(item.due_mileage)}{/if}
 								</p>
 								<StatusText state={item.state} class="mt-1 block" />
 								{#if item.type === 'mot' && data.advisories[item.vehicle.id]?.length}

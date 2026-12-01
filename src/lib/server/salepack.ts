@@ -263,7 +263,7 @@ export async function buildSalePack(vehicle: Vehicle, opts: SalePackOptions): Pr
 
 async function loadAttachments(vehicleId: number, ids: number[]): Promise<Attachment[]> {
 	if (!ids.length) return [];
-	const docs = listDocuments(vehicleId).filter((d) => ids.includes(d.id)).reverse(); // oldest first
+	const docs = listDocuments(vehicleId, { photos: true }).filter((d) => ids.includes(d.id)).reverse(); // oldest first
 	const out: Attachment[] = [];
 	for (const d of docs) {
 		const doc = db().prepare('SELECT * FROM documents WHERE id = ?').get(d.id) as Attachment['doc'];

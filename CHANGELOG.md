@@ -8,6 +8,9 @@
   - **Safe to repeat:** importing the same file twice won't add anything twice.
   - **Not imported:** fuel, supplies, planner and equipment. LubeLogger can't export reminders, but your MOT and tax dates come from DVLA anyway.
 - **Road tax in service history:** a new **Road tax** type for history entries, counted under Road tax on the Costs page.
+- **Photo gallery:** each vehicle now has a **Photos** section. Add several photos at once (they're shrunk before uploading), pick the **default** one shown on the dashboard and the sale pack, and **Delete** photos for good. Deleting the default hands over to the newest other photo, and with none left the vehicle goes back to its stock photo or outline. Photos no longer appear in Documents, and any photo already there can be moved across with **Move to photos**. This replaces **Remove photo**, which only unset the photo and left it behind in the documents. Gallery photos can be attached to the sale pack.
+- **Fix:** after deleting a photo and adding another, the old one could still show for up to a day, because the new photo could reuse its address. Photos are now checked each time they're shown.
+- **Phone layout:** the Documents list uses icon buttons on phones, so file names aren't cut short. **Needs attention** shows the due date rather than the vehicle's name, which the number plate already gives.
 
 ## v0.7.0
 

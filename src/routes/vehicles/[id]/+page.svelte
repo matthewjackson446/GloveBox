@@ -34,18 +34,17 @@
 
 	let photoBusy = $state(false);
 	/** Shrink big phone photos in the browser before uploading, then send the form. */
-	async function pickPhoto(e: Event) {
+	async function pickPhotos(e: Event) {
 		const input = e.currentTarget as HTMLInputElement;
-		const file = input.files?.[0];
-		if (!file) return;
-		const small = await shrinkPhoto(file);
-		if (small !== file) {
-			const dt = new DataTransfer();
-			dt.items.add(small);
-			input.files = dt.files;
-		}
+		const files = [...(input.files ?? [])];
+		if (!files.length || photoBusy) return;
+		photoBusy = true;
+		const dt = new DataTransfer();
+		for (const f of files) dt.items.add(await shrinkPhoto(f));
+		input.files = dt.files;
 		input.form?.requestSubmit();
 	}
+	const photoSrc = (id: number) => `/vehicles/${v.id}/photo?v=${id}`;
 
 	/** Records are newest first, so this is the latest service. */
 	const lastService = $derived(data.records.find((r) => r.kind === 'service') ?? null);
@@ -135,6 +134,7 @@
 		['renewals', 'Renewals'],
 		...(showAdvisories ? [['advisories', 'Advisories']] : []),
 		['history', 'History'],
+		...(data.photos.length ? [['photos', 'Photos']] : []),
 		['documents', 'Documents'],
 		...(data.motTests.length ? [['mot', 'MOT']] : []),
 		['details', 'Details']
@@ -152,7 +152,7 @@
 			<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
 				<form
 					method="POST"
-					action="?/uploadPhoto"
+					action="?/addPhotos"
 					enctype="multipart/form-data"
 					use:enhance={() => {
 						photoBusy = true;
@@ -163,12 +163,13 @@
 					}}
 				>
 					<label class="cursor-pointer text-emerald-700 hover:underline dark:text-emerald-400">
-						{photoBusy ? 'Uploading…' : data.picture.kind === 'photo' ? 'Change photo' : 'Add a photo'}
-						<input type="file" name="photo" accept={data.photoAccept} class="sr-only" onchange={pickPhoto} disabled={photoBusy} />
+						{photoBusy ? 'Uploading…' : 'Add photos'}
+						<!-- Never disabled while busy: a disabled input is left out of the form it submits. -->
+						<input id="add-photos" type="file" name="photos" multiple accept={data.photoAccept} class="sr-only" onchange={pickPhotos} />
 					</label>
 				</form>
-				{#if data.picture.kind === 'photo'}
-					<form method="POST" action="?/clearPhoto" use:enhance><button class="text-zinc-500 hover:underline">Remove photo</button></form>
+				{#if data.photos.length}
+					<a href="#photos" class="text-zinc-500 hover:underline">{data.photos.length === 1 ? '1 photo' : `All ${data.photos.length} photos`}</a>
 				{:else if data.hasStockPhoto}
 					<form method="POST" action="?/stockPhoto" use:enhance>
 						<input type="hidden" name="on" value={v.stock_photo ? '0' : '1'} />
@@ -438,11 +439,57 @@
 	{/if}
 </section>
 
+<!-- Photos -->
+{#if data.photos.length}
+	<section class="mt-12 scroll-mt-20" id="photos">
+		<div class="flex flex-wrap items-end justify-between gap-3">
+			<div>
+				<h2 class="section-title">Photos</h2>
+				<p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">The default photo is the one on the dashboard and the sale pack.</p>
+			</div>
+			{#if canEdit}<label for="add-photos" class="btn-secondary cursor-pointer">+ Add photos</label>{/if}
+		</div>
+		<ul class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+			{#each data.photos as p (p.id)}
+				{@const isDefault = p.id === v.photo_document_id}
+				<li class="group relative overflow-hidden rounded-xl border bg-zinc-100 dark:bg-zinc-900 {isDefault ? 'border-emerald-500 ring-2 ring-emerald-500/40' : 'border-zinc-200 dark:border-zinc-800'}">
+					<a href={photoSrc(p.id)} target="_blank" rel="noopener" class="block aspect-[4/3]" aria-label="Open photo {formatTimestamp(p.created_at)}">
+						<img src={photoSrc(p.id)} alt="" loading="lazy" class="size-full object-cover" />
+					</a>
+					{#if isDefault}<span class="absolute top-2 left-2 rounded-md bg-emerald-600 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-white uppercase">Default</span>{/if}
+					{#if canEdit}
+						<div class="flex items-center justify-between gap-1 border-t border-zinc-200 bg-white px-2 py-1 dark:border-zinc-800 dark:bg-zinc-950">
+							{#if isDefault}
+								<span class="px-1 text-xs text-zinc-500">{formatTimestamp(p.created_at)}</span>
+							{:else}
+								<form method="POST" action="?/defaultPhoto" use:enhance>
+									<input type="hidden" name="docId" value={p.id} />
+									<button class="rounded px-1.5 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950">Make default</button>
+								</form>
+							{/if}
+							<form
+								method="POST"
+								action="?/deletePhoto"
+								use:enhance={({ cancel }) => {
+									if (!confirm(isDefault && data.photos.length > 1 ? 'Delete this photo? The newest other photo becomes the default.' : 'Delete this photo? This can’t be undone.')) cancel();
+								}}
+							>
+								<input type="hidden" name="docId" value={p.id} />
+								<button class="rounded px-1.5 py-1 text-xs font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950" aria-label="Delete photo">Delete</button>
+							</form>
+						</div>
+					{/if}
+				</li>
+			{/each}
+		</ul>
+	</section>
+{/if}
+
 <!-- Documents -->
 <section class="mt-12 scroll-mt-20" id="documents">
 	<h2 class="section-title">Documents</h2>
 	{#if data.documents.length}
-		<div class="mt-3"><DocumentList vehicleId={v.id} documents={data.documents} {canEdit} {linkLabel} photoAction="?/setPhoto" photoId={v.photo_document_id} photoTypes={data.photoTypes} /></div>
+		<div class="mt-3"><DocumentList vehicleId={v.id} documents={data.documents} {canEdit} {linkLabel} moveToPhotosAction="?/moveToPhotos" photoTypes={data.photoTypes} /></div>
 	{:else if !canEdit}
 		<p class="card mt-3 p-5 text-sm text-zinc-500">No documents uploaded.</p>
 	{/if}
