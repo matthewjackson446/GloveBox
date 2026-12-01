@@ -9,6 +9,7 @@ export const RECORD_KINDS: Record<string, string> = {
 	tyres: 'Tyres',
 	parts: 'Parts & accessories',
 	valet: 'Valet & cleaning',
+	tax: 'Road tax',
 	other: 'Other'
 };
 
