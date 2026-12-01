@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Plate from '#lib/components/Plate.svelte';
+	import VehiclePicture from '#lib/components/VehiclePicture.svelte';
 	import StatusDot from '#lib/components/StatusDot.svelte';
 	import StatusText from '#lib/components/StatusText.svelte';
 	import { formatDate, formatMiles, vehicleName } from '#lib/format.js';
@@ -165,7 +166,9 @@
 {:else}
 	<div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
 		{#each vehicles as v (v.id)}
-			<a href="/vehicles/{v.id}" class="card group block p-5 ring-2 transition hover:border-zinc-300 hover:shadow-md dark:hover:border-zinc-700 {ring[v.status]}">
+			<a href="/vehicles/{v.id}" class="card group block overflow-hidden ring-2 transition hover:border-zinc-300 hover:shadow-md dark:hover:border-zinc-700 {ring[v.status]}">
+				<VehiclePicture picture={v.picture} colour={v.colour} vehicleClass={v.vehicle_class} class="[&>div]:rounded-none [&>div]:border-0 [&>div]:border-b [&>div]:aspect-[5/2]" />
+				<div class="p-5">
 				<div class="flex items-start justify-between gap-3">
 					<div class="min-w-0">
 						<Plate registration={v.registration} />
@@ -195,6 +198,7 @@
 						</li>
 					{/if}
 				</ul>
+				</div>
 			</a>
 		{/each}
 	</div>

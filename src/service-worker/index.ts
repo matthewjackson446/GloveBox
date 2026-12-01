@@ -16,7 +16,8 @@ import { self as sw } from '$app/service-worker';
 const ASSETS_CACHE = `glovebox-assets-${version}`;
 const CARDS_CACHE = 'glovebox-emergency';
 /** The manifest's paths are relative to the base path (always the root here); requests are matched by absolute path. */
-const ASSETS = [...immutable, ...assets.filter((f) => !f.path.endsWith('.webmanifest'))].map(
+// The stock photo library is left out: phones load only the few photos they show, not all of them.
+const ASSETS = [...immutable, ...assets.filter((f) => !f.path.endsWith('.webmanifest') && !/^\/?stock\//.test(f.path))].map(
 	(f) => `/${f.path.replace(/^\/+/, '')}`
 );
 const NETWORK_TIMEOUT_MS = 3000;

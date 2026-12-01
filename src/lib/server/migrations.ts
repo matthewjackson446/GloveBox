@@ -294,5 +294,11 @@ export const migrations: string[] = [
 		sent_at        TEXT NOT NULL DEFAULT (datetime('now')),
 		PRIMARY KEY (user_id, driver_item_id, due_key, threshold)
 	);
+	`,
+	// 11: vehicle pictures. Your own photo (one of the vehicle's documents), or else a stock photo
+	// of the model, which can be turned off per vehicle if it's the wrong one.
+	`
+	ALTER TABLE vehicles ADD COLUMN photo_document_id INTEGER REFERENCES documents(id) ON DELETE SET NULL;
+	ALTER TABLE vehicles ADD COLUMN stock_photo INTEGER NOT NULL DEFAULT 1;
 	`
 ];

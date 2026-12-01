@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Vehicle pictures:** every vehicle now has a picture on the dashboard and its page.
+  - **Your own photo:** tap **Add a photo** on the vehicle page, or **Use as photo** on any photo in its documents. Big phone photos are shrunk before uploading. It's also on the front of the sale pack.
+  - **Stock photo:** if you haven't added one, Glovebox shows a stock photo of the model for over 100 popular cars, vans and motorbikes, credited to its photographer. They come with the app, so nothing is looked up online. If it's the wrong model, **Hide it**.
+  - **Outline:** otherwise there's a car, van or motorbike outline in the vehicle's colour.
+
 ## v0.6.0
 
 - **Driver renewals:** a new **Drivers** page (in the header on wider screens, and linked from the dashboard) for renewals that belong to a person rather than a vehicle. It covers licence photocards (10 years), licences at 70+ (3 years), Driver CPC (5 years), tachograph cards (5 years), D4 medicals and your own items. **Renew** rolls an item on by its usual period. They appear in **Needs attention**, the 90-day list and a Drivers section on the dashboard, and in reminders and the calendar feed. People are private to the account that adds them.

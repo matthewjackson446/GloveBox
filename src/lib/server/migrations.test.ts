@@ -44,7 +44,7 @@ describe('migrations', () => {
 			expect(conn.prepare('SELECT email FROM users').get()).toEqual({ email: 'a@example.test' });
 			conn.close();
 		}
-	});
+	}, 30_000); // one fresh database per schema version: slower than the rest, especially alongside other test files
 
 	it('refuse a database from a newer Glovebox', async () => {
 		const dir = newDir();

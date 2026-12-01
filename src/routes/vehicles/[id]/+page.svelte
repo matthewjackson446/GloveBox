@@ -15,6 +15,8 @@
 	import EmissionsPanel from '#lib/components/EmissionsPanel.svelte';
 	import { monthName } from '#lib/emissions.js';
 	import { intervalProgress } from '#lib/progress.js';
+	import VehiclePicture from '#lib/components/VehiclePicture.svelte';
+	import { shrinkPhoto } from '#lib/shrinkPhoto.js';
 	import type { DocumentRow } from '#lib/types.js';
 
 	let { data, form } = $props();
@@ -22,6 +24,21 @@
 	const v = $derived(data.vehicle);
 	const canEdit = $derived(v.role !== 'viewer');
 	const isOwner = $derived(v.role === 'owner');
+
+	let photoBusy = $state(false);
+	/** Shrink big phone photos in the browser before uploading, then send the form. */
+	async function pickPhoto(e: Event) {
+		const input = e.currentTarget as HTMLInputElement;
+		const file = input.files?.[0];
+		if (!file) return;
+		const small = await shrinkPhoto(file);
+		if (small !== file) {
+			const dt = new DataTransfer();
+			dt.items.add(small);
+			input.files = dt.files;
+		}
+		input.form?.requestSubmit();
+	}
 
 	/** Records are newest first, so this is the latest service. */
 	const lastService = $derived(data.records.find((r) => r.kind === 'service') ?? null);
@@ -121,8 +138,41 @@
 
 <a href="/" class="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">← Dashboard</a>
 
-<header class="mt-3 flex flex-wrap items-start justify-between gap-4">
-	<div class="min-w-0">
+<header class="mt-3 flex flex-wrap items-start gap-x-6 gap-y-4">
+	<div class="w-full shrink-0 sm:w-64">
+		<VehiclePicture picture={data.picture} colour={v.colour} vehicleClass={v.vehicle_class} credit />
+		{#if canEdit}
+			<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+				<form
+					method="POST"
+					action="?/uploadPhoto"
+					enctype="multipart/form-data"
+					use:enhance={() => {
+						photoBusy = true;
+						return async ({ update }) => {
+							await update();
+							photoBusy = false;
+						};
+					}}
+				>
+					<label class="cursor-pointer text-emerald-700 hover:underline dark:text-emerald-400">
+						{photoBusy ? 'Uploading…' : data.picture.kind === 'photo' ? 'Change photo' : 'Add a photo'}
+						<input type="file" name="photo" accept={data.photoAccept} class="sr-only" onchange={pickPhoto} disabled={photoBusy} />
+					</label>
+				</form>
+				{#if data.picture.kind === 'photo'}
+					<form method="POST" action="?/clearPhoto" use:enhance><button class="text-zinc-500 hover:underline">Remove photo</button></form>
+				{:else if data.hasStockPhoto}
+					<form method="POST" action="?/stockPhoto" use:enhance>
+						<input type="hidden" name="on" value={v.stock_photo ? '0' : '1'} />
+						<button class="text-zinc-500 hover:underline">{v.stock_photo ? 'Wrong model? Hide it' : 'Show a stock photo'}</button>
+					</form>
+				{/if}
+			</div>
+			{#if form?.photoError}<p class="mt-1 text-sm text-red-600">{form.photoError}</p>{/if}
+		{/if}
+	</div>
+	<div class="min-w-0 flex-1">
 		<Plate registration={v.registration} size="lg" />
 		<h1 class="mt-3 text-2xl font-semibold tracking-tight">{vehicleName(v)}</h1>
 		<div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">
@@ -370,7 +420,7 @@
 <section class="mt-12 scroll-mt-20" id="documents">
 	<h2 class="section-title">Documents</h2>
 	{#if data.documents.length}
-		<div class="mt-3"><DocumentList vehicleId={v.id} documents={data.documents} {canEdit} {linkLabel} /></div>
+		<div class="mt-3"><DocumentList vehicleId={v.id} documents={data.documents} {canEdit} {linkLabel} photoAction="?/setPhoto" photoId={v.photo_document_id} photoTypes={data.photoTypes} /></div>
 	{:else if !canEdit}
 		<p class="card mt-3 p-5 text-sm text-zinc-500">No documents uploaded.</p>
 	{/if}
