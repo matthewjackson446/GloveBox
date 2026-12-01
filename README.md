@@ -119,6 +119,7 @@ Requires Node 22. No Docker needed locally.
 npm install
 npm run dev        # http://localhost:5173, data in ./data
 npm run check      # type-check
+npm test           # unit tests (Vitest); npm run test:watch to re-run on save
 ```
 
 ### Testing the container on Unraid without building locally
