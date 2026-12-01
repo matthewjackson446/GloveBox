@@ -125,10 +125,12 @@
 							</div>
 							{#if item.vehicle.role !== 'viewer'}
 								<a
-									href="/vehicles/{item.vehicle.id}/items/{item.id}{isRenewable(item.type) ? '/renew' : ''}"
+									href={item.type === 'service'
+										? `/vehicles/${item.vehicle.id}/history/new?service=${item.id}`
+										: `/vehicles/${item.vehicle.id}/items/${item.id}${isRenewable(item.type) ? '/renew' : ''}`}
 									class="btn-ghost relative z-10 -mr-2 shrink-0 px-3 py-1.5"
 								>
-									{isRenewable(item.type) ? 'Renew' : 'Update'}
+									{item.type === 'service' ? 'Log it' : isRenewable(item.type) ? 'Renew' : 'Update'}
 								</a>
 							{/if}
 						</div>
