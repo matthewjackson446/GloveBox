@@ -10,6 +10,13 @@ permissions:
   contents: read
   packages: write
 
+# One build per branch or tag at a time, in order. Two merges in quick succession
+# used to build in parallel, and the older one could finish last and leave :edge
+# pointing at the older commit. Queued runs wait; they're never cancelled mid-push.
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: false
+
 env:
   IMAGE: ghcr.io/${{ github.repository_owner }}/glovebox
 
