@@ -298,6 +298,7 @@
 					{#if canEdit}
 						<div class="-mt-1 -mr-2 flex shrink-0">
 							{#if isRenewable(item.type)}<a href="/vehicles/{v.id}/items/{item.id}/renew" class="btn-ghost px-3 py-1.5">Renew</a>{/if}
+							{#if item.type === 'service'}<a href="/vehicles/{v.id}/history/new?service={item.id}" class="btn-ghost px-3 py-1.5" title="Log this service and move the next one on">Log it</a>{/if}
 							<a href="/vehicles/{v.id}/items/{item.id}" class="btn-ghost px-3 py-1.5">Edit</a>
 						</div>
 					{/if}

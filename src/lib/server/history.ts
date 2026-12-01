@@ -118,6 +118,25 @@ export function updateRecord(vehicleId: number, recordId: number, data: RecordIn
 	if (data.mileage != null) bumpMileage(vehicleId, data.mileage);
 }
 
+/**
+ * After logging a service: move the vehicle's service item on to the next one. A new due date or
+ * mileage means its reminders start again. The garage becomes the item's usual garage.
+ */
+export function rollServiceOn(
+	vehicleId: number,
+	itemId: number,
+	next: { due_date: string | null; due_mileage: number | null; garage: string | null }
+): boolean {
+	const r = db()
+		.prepare(
+			`UPDATE due_items SET due_date = @due_date, due_mileage = @due_mileage,
+			 provider = COALESCE(@garage, provider), updated_at = datetime('now')
+			 WHERE id = @id AND vehicle_id = @vehicle_id AND type = 'service'`
+		)
+		.run({ ...next, id: itemId, vehicle_id: vehicleId });
+	return r.changes > 0;
+}
+
 export function deleteRecord(recordId: number) {
 	db().prepare('DELETE FROM service_records WHERE id = ?').run(recordId);
 }
