@@ -300,5 +300,15 @@ export const migrations: string[] = [
 	`
 	ALTER TABLE vehicles ADD COLUMN photo_document_id INTEGER REFERENCES documents(id) ON DELETE SET NULL;
 	ALTER TABLE vehicles ADD COLUMN stock_photo INTEGER NOT NULL DEFAULT 1;
+	`,
+	// 12: a photo gallery per vehicle. Photos are kept with the documents on disk but listed
+	// separately; vehicles.photo_document_id is the default one. Photos already in use, and ones
+	// uploaded as "Vehicle photo", move into the gallery.
+	`
+	ALTER TABLE documents ADD COLUMN gallery INTEGER NOT NULL DEFAULT 0;
+	UPDATE documents SET gallery = 1
+	 WHERE mime IN ('image/jpeg', 'image/png', 'image/webp', 'image/gif')
+	   AND (id IN (SELECT photo_document_id FROM vehicles WHERE photo_document_id IS NOT NULL)
+	        OR (title = 'Vehicle photo' AND item_id IS NULL AND record_id IS NULL));
 	`
 ];

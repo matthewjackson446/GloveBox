@@ -10,7 +10,7 @@ export const load: PageServerLoad = ({ params, locals }) => {
 	const tests = db().prepare('SELECT count(*) AS n FROM mot_tests WHERE vehicle_id = ?').get(vehicle.id) as { n: number };
 	return {
 		vehicle,
-		documents: listDocuments(vehicle.id),
+		documents: listDocuments(vehicle.id, { photos: true }),
 		recordCount: records.length,
 		hasCosts: records.some((r) => r.cost != null),
 		hasNotes: records.some((r) => r.notes),

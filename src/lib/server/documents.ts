@@ -58,10 +58,12 @@ export async function saveDocument(
 	return { id: Number(r.lastInsertRowid) };
 }
 
-export function listDocuments(vehicleId: number): DocumentRow[] {
+/** The vehicle's documents. Gallery photos are listed separately (see photos.ts) unless asked for. */
+export function listDocuments(vehicleId: number, { photos = false } = {}): DocumentRow[] {
 	return db()
 		.prepare(
-			'SELECT id, vehicle_id, item_id, record_id, title, filename, mime, size, created_at FROM documents WHERE vehicle_id = ? ORDER BY created_at DESC, id DESC'
+			`SELECT id, vehicle_id, item_id, record_id, title, filename, mime, size, gallery, created_at FROM documents
+			 WHERE vehicle_id = ? ${photos ? '' : 'AND gallery = 0'} ORDER BY created_at DESC, id DESC`
 		)
 		.all(vehicleId) as DocumentRow[];
 }

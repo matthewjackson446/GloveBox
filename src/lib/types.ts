@@ -110,6 +110,8 @@ export interface DocumentRow {
 	filename: string;
 	mime: string;
 	size: number;
+	/** 1 = in the vehicle's photo gallery rather than its documents. */
+	gallery: number;
 	created_at: string;
 }
 
