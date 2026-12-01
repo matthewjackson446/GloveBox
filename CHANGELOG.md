@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.8.0
 
 - **Import from LubeLogger:** moving across? On a vehicle's page, **Import** takes the CSV files LubeLogger exports for that vehicle (Service, Repair, Upgrade, Odometer and Tax) and adds them to its service history and mileage log.
   - **Preview first:** you see what will come in before anything is saved.
