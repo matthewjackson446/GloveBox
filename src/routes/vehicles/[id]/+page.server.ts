@@ -16,6 +16,8 @@ import { ACCEPT, deleteDocument, listDocuments, saveDocument } from '#lib/server
 import { listRecords, mileageHistory, spending } from '#lib/server/history.js';
 import { addAdvisory, deleteAdvisory, listAdvisories, setAdvisoryStatus } from '#lib/server/advisories.js';
 import { todayISO } from '#lib/status.js';
+import { stockPhotoFor, vehiclePicture } from '#lib/pictures.js';
+import { PHOTO_ACCEPT, PHOTO_TYPES, clearPhoto, setPhoto, setStockPhoto, uploadPhoto } from '#lib/server/photos.js';
 import type { MotTest, VehicleRole } from '#lib/types.js';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -34,7 +36,12 @@ export const load: PageServerLoad = ({ params, locals }) => {
 		mileage: mileageHistory(vehicle.id),
 		advisories: listAdvisories(vehicle.id),
 		spending: spending(vehicle.id),
-		accept: ACCEPT
+		accept: ACCEPT,
+		picture: vehiclePicture(vehicle),
+		/** Whether a stock photo exists for this model, so the "show stock photo" switch only appears when it'd do something. */
+		hasStockPhoto: !!stockPhotoFor(vehicle.make, vehicle.model),
+		photoAccept: PHOTO_ACCEPT,
+		photoTypes: PHOTO_TYPES
 	};
 };
 
@@ -67,6 +74,30 @@ export const actions: Actions = {
 			...parseLink(vehicle.id, fd.get('link'))
 		});
 		return r.error ? fail(400, { uploadError: r.error }) : { uploadSuccess: 'Uploaded.' };
+	},
+
+	uploadPhoto: async ({ params, locals, request }) => {
+		const vehicle = requireVehicle(params.id, locals.user, 'editor');
+		const file = (await request.formData()).get('photo');
+		if (!(file instanceof File) || file.size === 0) return fail(400, { photoError: 'Choose a photo to upload.' });
+		const err = await uploadPhoto(vehicle.id, locals.user!.id, file);
+		return err ? fail(400, { photoError: err }) : { photoSaved: true };
+	},
+
+	setPhoto: async ({ params, locals, request }) => {
+		const vehicle = requireVehicle(params.id, locals.user, 'editor');
+		const err = setPhoto(vehicle.id, Number((await request.formData()).get('docId')));
+		return err ? fail(400, { photoError: err }) : { photoSaved: true };
+	},
+
+	clearPhoto: async ({ params, locals }) => {
+		const vehicle = requireVehicle(params.id, locals.user, 'editor');
+		clearPhoto(vehicle.id);
+	},
+
+	stockPhoto: async ({ params, locals, request }) => {
+		const vehicle = requireVehicle(params.id, locals.user, 'editor');
+		setStockPhoto(vehicle.id, (await request.formData()).get('on') === '1');
 	},
 
 	deleteDocument: async ({ params, locals, request }) => {

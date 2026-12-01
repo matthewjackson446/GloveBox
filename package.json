@@ -18,7 +18,8 @@
 		"start": "node build",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"test": "vitest run",
-		"test:watch": "vitest"
+		"test:watch": "vitest",
+		"stock-images": "node scripts/stock-images/fetch.mjs"
 	},
 	"dependencies": {
 		"better-sqlite3": "^11.10.0",

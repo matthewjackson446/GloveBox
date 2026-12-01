@@ -11,7 +11,7 @@ import { monthName, taxBand } from '#lib/emissions.js';
 import { todayISO } from '#lib/status.js';
 import type { DocumentRow, MotAdvisory, MotDefect, MotTest, ServiceRecord, Vehicle } from '#lib/types.js';
 import { db } from './db';
-import { documentPath, listDocuments } from './documents';
+import { documentPath, getDocument, listDocuments } from './documents';
 import { listRecords, mileageHistory } from './history';
 import { listAdvisories } from './advisories';
 import { listItems } from './vehicles';
@@ -27,6 +27,25 @@ export interface SalePackOptions {
 	docIds: number[];
 	/** Free text from the seller, e.g. "Two keys, full service history". */
 	sellerNote: string | null;
+}
+
+/**
+ * The vehicle's own photo, top right of the cover. Stock photos are never used here:
+ * a buyer should see this vehicle, not another one of the same model.
+ */
+async function coverPhoto(w: PdfWriter, vehicle: Vehicle) {
+	if (!vehicle.photo_document_id) return;
+	const doc = getDocument(vehicle.id, vehicle.photo_document_id);
+	if (!doc || !['image/jpeg', 'image/png'].includes(doc.mime)) return;
+	try {
+		const bytes = await readFile(documentPath(doc));
+		const img = doc.mime === 'image/png' ? await w.doc.embedPng(bytes) : await w.doc.embedJpg(bytes);
+		const scale = Math.min(200 / img.width, 130 / img.height);
+		const [width, height] = [img.width * scale, img.height * scale];
+		w.page.drawImage(img, { x: w.page.getWidth() - PdfWriter.MARGIN - width, y: w.y - height + 4, width, height });
+	} catch {
+		// A missing or unreadable photo just means no photo on the cover.
+	}
 }
 
 /** Only these kinds of document can be put into the PDF. */
@@ -53,6 +72,7 @@ export async function buildSalePack(vehicle: Vehicle, opts: SalePackOptions): Pr
 	const services = records.filter((r) => r.kind === 'service');
 
 	/* ---------- cover ---------- */
+	await coverPhoto(w, vehicle);
 	const plateW = Math.max(150, w.measure(vehicle.registration, 26, true) + 36);
 	w.page.drawRectangle({ x: PdfWriter.MARGIN, y: w.y - 40, width: plateW, height: 44, color: PLATE, borderColor: INK, borderWidth: 1 });
 	w.text(vehicle.registration, PdfWriter.MARGIN + (plateW - w.measure(vehicle.registration, 26, true)) / 2, w.y - 28, { size: 26, bold: true });

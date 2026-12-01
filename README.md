@@ -13,6 +13,7 @@
 - **Calendar feed.** A private link per user for Google, Apple or Outlook Calendar.
 - **Reminders.** A daily digest by email, [ntfy](https://ntfy.sh), Gotify, Discord or webhook (e.g. Home Assistant). Each user picks when (60/30/14/7/3/1 days before, and when overdue) and where. You never get the same reminder twice, and renewing an item starts its reminders afresh.
 - **Service history and documents.** Log services, repairs and tyres with cost, garage and mileage. Upload PDFs and photos (V5C, certificates, receipts) and attach them to a renewal or a job. Mileage readings give an annual average and an estimated date for mileage-based services.
+- **Vehicle pictures.** Add a photo of your own, or Glovebox shows a freely licensed stock photo of the model (over 100 popular cars, vans and motorbikes, bundled with the app and credited, see [docs/stock-photo-credits.md](docs/stock-photo-credits.md)), or an outline in the vehicle's colour.
 - **Running costs.** A Costs page totals each year by vehicle and category (insurance, tax, servicing and repairs, breakdown, warranty, finance), built from what you already record.
 - **Sale pack (PDF).** When you sell, download a PDF of the vehicle's history to give the buyer. It includes the details, mileage readings (any reading lower than the one before is flagged), service and MOT history with what happened to the advisories, a note from you, and the receipts you choose, attached at the end. Policy numbers, key codes and finance details are never included.
 - **Archive sold vehicles.** They leave the dashboard, reminders and calendar but keep their history, costs and documents, and can be restored.
@@ -124,6 +125,7 @@ npm install
 npm run dev        # http://localhost:5173, data in ./data
 npm run check      # type-check
 npm test           # unit tests (Vitest); npm run test:watch to re-run on save
+npm run stock-images  # fetch stock photos for the models in scripts/stock-images/models.json
 ```
 
 ### Testing the container on Unraid without building locally

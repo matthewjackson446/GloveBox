@@ -45,6 +45,10 @@ export interface Vehicle {
 	mot_status: string | null;
 	synced_at: string | null;
 	sync_error: string | null;
+	/** The document used as the vehicle's photo. */
+	photo_document_id: number | null;
+	/** 1 = show a stock photo of the model when there's no photo of your own. */
+	stock_photo: number;
 	created_at: string;
 	updated_at: string;
 }
