@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Guide } from '$lib/lookupGuide';
+	import type { Guide } from '#lib/lookupGuide.js';
 
 	let { guide, open = false }: { guide: Guide; open?: boolean } = $props();
 </script>

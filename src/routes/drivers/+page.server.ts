@@ -9,9 +9,9 @@ import {
 	renameDriver,
 	renewDriverItem,
 	updateDriverItem
-} from '$lib/server/drivers';
-import { bad, date, ok, text, values } from '$lib/server/form';
-import { formatDate } from '$lib/format';
+} from '#lib/server/drivers.js';
+import { bad, date, ok, text, values } from '#lib/server/form.js';
+import { formatDate } from '#lib/format.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => ({ drivers: listDrivers(locals.user!.id) });

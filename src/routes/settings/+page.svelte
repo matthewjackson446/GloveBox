@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { telHref } from '$lib/format';
+	import { telHref } from '#lib/format.js';
 
 	let { data, form } = $props();
 

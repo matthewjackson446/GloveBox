@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { formatTimestamp } from '$lib/format';
-	import { formatBytes } from '$lib/history';
-	import type { DocumentRow } from '$lib/types';
+	import { formatTimestamp } from '#lib/format.js';
+	import { formatBytes } from '#lib/history.js';
+	import type { DocumentRow } from '#lib/types.js';
 
 	let {
 		vehicleId,

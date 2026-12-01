@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { formatDate, formatMoney } from '$lib/format';
-	import type { DueItem, ItemHistory } from '$lib/types';
+	import { formatDate, formatMoney } from '#lib/format.js';
+	import type { DueItem, ItemHistory } from '#lib/types.js';
 
 	let { item, history }: { item: DueItem; history: ItemHistory[] } = $props();
 

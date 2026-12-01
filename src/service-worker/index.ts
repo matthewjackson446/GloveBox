@@ -1,8 +1,3 @@
-/// <reference types="@sveltejs/kit" />
-/// <reference no-default-lib="true"/>
-/// <reference lib="esnext" />
-/// <reference lib="webworker" />
-
 /**
  * Keeps the emergency cards usable with no signal.
  *
@@ -14,13 +9,16 @@
  * - Saved cards hold policy numbers, so they're deleted on sign-out and whenever
  *   the server says the session has ended.
  */
-import { build, files, version } from '$service-worker';
-
-const sw = self as unknown as ServiceWorkerGlobalScope;
+import { version } from '$app/env';
+import { assets, immutable } from '$app/manifest';
+import { self as sw } from '$app/service-worker';
 
 const ASSETS_CACHE = `glovebox-assets-${version}`;
 const CARDS_CACHE = 'glovebox-emergency';
-const ASSETS = [...build, ...files.filter((f) => !f.endsWith('.webmanifest'))];
+/** The manifest's paths are relative to the base path (always the root here); requests are matched by absolute path. */
+const ASSETS = [...immutable, ...assets.filter((f) => !f.path.endsWith('.webmanifest'))].map(
+	(f) => `/${f.path.replace(/^\/+/, '')}`
+);
 const NETWORK_TIMEOUT_MS = 3000;
 /** Don't re-save every card on every page view. */
 const RESYNC_MS = 10 * 60 * 1000;

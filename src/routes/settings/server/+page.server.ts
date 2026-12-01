@@ -1,7 +1,7 @@
 import { error, fail } from '@sveltejs/kit';
-import { formatDate } from '$lib/format';
-import { db } from '$lib/server/db';
-import { bad, int, ok, text, values } from '$lib/server/form';
+import { formatDate } from '#lib/format.js';
+import { db } from '#lib/server/db.js';
+import { bad, int, ok, text, values } from '#lib/server/form.js';
 import {
 	DEFAULT_DVSA_SCOPE,
 	LookupError,
@@ -9,10 +9,10 @@ import {
 	dvlaLookup,
 	dvsaConfigured,
 	dvsaLookup
-} from '$lib/server/lookup/clients';
-import { sendTestEmail } from '$lib/server/notify/channels';
-import { runReminders } from '$lib/server/notify/reminders';
-import { LAST_RUN_KEY } from '$lib/server/notify/scheduler';
+} from '#lib/server/lookup/clients.js';
+import { sendTestEmail } from '#lib/server/notify/channels.js';
+import { runReminders } from '#lib/server/notify/reminders.js';
+import { LAST_RUN_KEY } from '#lib/server/notify/scheduler.js';
 import {
 	DEFAULT_REMINDER_HOUR,
 	envSmtpSummary,
@@ -23,7 +23,7 @@ import {
 	setSettings,
 	smtpFromEnv,
 	type SmtpSecurity
-} from '$lib/server/settings';
+} from '#lib/server/settings.js';
 import type { Actions, PageServerLoad } from './$types';
 
 function requireAdmin(locals: App.Locals) {

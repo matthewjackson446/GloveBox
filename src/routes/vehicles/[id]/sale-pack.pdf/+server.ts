@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { buildSalePack } from '$lib/server/salepack';
-import { requireVehicle } from '$lib/server/vehicles';
+import { buildSalePack } from '#lib/server/salepack.js';
+import { requireVehicle } from '#lib/server/vehicles.js';
 import type { RequestHandler } from './$types';
 
 /** Build and download the sale pack. Options come from the form on /vehicles/[id]/sale-pack. */

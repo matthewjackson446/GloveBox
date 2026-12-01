@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
-import { ITEM_FIELDS, ITEM_TYPES, type ItemField } from '$lib/items';
-import type { DueItem, SessionUser, VehicleRole, VehicleWithRole } from '$lib/types';
+import { ITEM_FIELDS, ITEM_TYPES, type ItemField } from '#lib/items.js';
+import type { DueItem, SessionUser, VehicleRole, VehicleWithRole } from '#lib/types.js';
 import { db } from './db';
 import { date, int, money, text } from './form';
-import { VEHICLE_CLASSES } from '$lib/emissions';
+import { VEHICLE_CLASSES } from '#lib/emissions.js';
 
 /* ---------- access control ---------- */
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Plate from '$lib/components/Plate.svelte';
-	import RecordForm from '$lib/components/RecordForm.svelte';
+	import Plate from '#lib/components/Plate.svelte';
+	import RecordForm from '#lib/components/RecordForm.svelte';
 
 	let { data, form } = $props();
 </script>

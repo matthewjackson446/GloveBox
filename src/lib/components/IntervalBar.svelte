@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { formatDate } from '$lib/format';
-	import type { IntervalProgress } from '$lib/progress';
-	import type { Status } from '$lib/status';
+	import { formatDate } from '#lib/format.js';
+	import type { IntervalProgress } from '#lib/progress.js';
+	import type { Status } from '#lib/status.js';
 
 	let {
 		progress,

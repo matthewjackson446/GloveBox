@@ -7,9 +7,9 @@ import {
 	normaliseEmail,
 	setSessionCookie,
 	userCount
-} from '$lib/server/auth';
-import { db } from '$lib/server/db';
-import { text, values } from '$lib/server/form';
+} from '#lib/server/auth.js';
+import { db } from '#lib/server/db.js';
+import { text, values } from '#lib/server/form.js';
 import type { Actions } from './$types';
 
 export const actions: Actions = {

@@ -1,4 +1,4 @@
-import { todayISO } from '$lib/status';
+import { todayISO } from '#lib/status.js';
 import { db } from './db';
 
 /**

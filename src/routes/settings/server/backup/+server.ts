@@ -4,9 +4,9 @@ import { createReadStream } from 'node:fs';
 import { readdir, stat, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Zip, ZipDeflate, ZipPassThrough } from 'fflate';
-import { todayISO } from '$lib/status';
-import { dataDir, db } from '$lib/server/db';
-import { appVersion } from '$lib/server/version';
+import { todayISO } from '#lib/status.js';
+import { dataDir, db } from '#lib/server/db.js';
+import { appVersion } from '#lib/server/version.js';
 import type { RequestHandler } from './$types';
 
 const RESTORE = `Glovebox backup

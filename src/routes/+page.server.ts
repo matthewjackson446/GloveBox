@@ -1,7 +1,7 @@
-import { archivedCount, listItems, listVehicles } from '$lib/server/vehicles';
-import { lastServices } from '$lib/server/history';
-import { openAdvisories } from '$lib/server/advisories';
-import { listDrivers } from '$lib/server/drivers';
+import { archivedCount, listItems, listVehicles } from '#lib/server/vehicles.js';
+import { lastServices } from '#lib/server/history.js';
+import { openAdvisories } from '#lib/server/advisories.js';
+import { listDrivers } from '#lib/server/drivers.js';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {

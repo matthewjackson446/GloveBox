@@ -113,7 +113,7 @@ Glovebox never overwrites details you've typed. It only fills blanks, keeps tax/
 
 ## Development
 
-Requires Node 22. No Docker needed locally.
+Requires Node 22.17 or later. No Docker needed locally.
 
 ```bash
 npm install

@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { buildCalendar, userForToken } from '$lib/server/calendar';
+import { buildCalendar, userForToken } from '#lib/server/calendar.js';
 import type { RequestHandler } from './$types';
 
 /**

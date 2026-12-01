@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Plate from '$lib/components/Plate.svelte';
-	import { formatDate, vehicleName } from '$lib/format';
-	import { formatBytes } from '$lib/history';
+	import Plate from '#lib/components/Plate.svelte';
+	import { formatDate, vehicleName } from '#lib/format.js';
+	import { formatBytes } from '#lib/history.js';
 
 	let { data } = $props();
 	const v = $derived(data.vehicle);

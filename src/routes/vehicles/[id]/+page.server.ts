@@ -1,7 +1,7 @@
 import { fail } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
-import { normaliseEmail, findUserByEmail } from '$lib/server/auth';
-import { int, text } from '$lib/server/form';
+import { db } from '#lib/server/db.js';
+import { normaliseEmail, findUserByEmail } from '#lib/server/auth.js';
+import { int, text } from '#lib/server/form.js';
 import {
 	listItems,
 	listMembers,
@@ -10,13 +10,13 @@ import {
 	requireVehicle,
 	restoreVehicle,
 	setMember
-} from '$lib/server/vehicles';
-import { lookupsConfigured, syncVehicle } from '$lib/server/lookup/sync';
-import { ACCEPT, deleteDocument, listDocuments, saveDocument } from '$lib/server/documents';
-import { listRecords, mileageHistory, spending } from '$lib/server/history';
-import { addAdvisory, deleteAdvisory, listAdvisories, setAdvisoryStatus } from '$lib/server/advisories';
-import { todayISO } from '$lib/status';
-import type { MotTest, VehicleRole } from '$lib/types';
+} from '#lib/server/vehicles.js';
+import { lookupsConfigured, syncVehicle } from '#lib/server/lookup/sync.js';
+import { ACCEPT, deleteDocument, listDocuments, saveDocument } from '#lib/server/documents.js';
+import { listRecords, mileageHistory, spending } from '#lib/server/history.js';
+import { addAdvisory, deleteAdvisory, listAdvisories, setAdvisoryStatus } from '#lib/server/advisories.js';
+import { todayISO } from '#lib/status.js';
+import type { MotTest, VehicleRole } from '#lib/types.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params, locals }) => {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { describeState, type ItemState } from '$lib/status';
+	import { describeState, type ItemState } from '#lib/status.js';
 
 	let { state, class: className = '' }: { state: ItemState; class?: string } = $props();
 

@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
-	import StatusDot from '$lib/components/StatusDot.svelte';
-	import StatusText from '$lib/components/StatusText.svelte';
-	import { addYears, DRIVER_ITEM_ORDER, DRIVER_ITEM_TYPES, driverItemTitle } from '$lib/drivers';
-	import { formatDate } from '$lib/format';
-	import { itemState } from '$lib/status';
-	import type { DriverItem } from '$lib/types';
+	import StatusDot from '#lib/components/StatusDot.svelte';
+	import StatusText from '#lib/components/StatusText.svelte';
+	import { addYears, DRIVER_ITEM_ORDER, DRIVER_ITEM_TYPES, driverItemTitle } from '#lib/drivers.js';
+	import { formatDate } from '#lib/format.js';
+	import { itemState } from '#lib/status.js';
+	import type { DriverItem } from '#lib/types.js';
 
 	let { data, form } = $props();
 

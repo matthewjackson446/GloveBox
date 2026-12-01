@@ -1,5 +1,5 @@
-import { addYears, DRIVER_ITEM_TYPES, isDriverItemType } from '$lib/drivers';
-import type { Driver, DriverItem } from '$lib/types';
+import { addYears, DRIVER_ITEM_TYPES, isDriverItemType } from '#lib/drivers.js';
+import type { Driver, DriverItem } from '#lib/types.js';
 import { db } from './db';
 import { date, text } from './form';
 

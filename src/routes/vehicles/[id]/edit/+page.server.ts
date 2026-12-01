@@ -1,11 +1,11 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
-import { deleteVehicleFiles } from '$lib/server/documents';
-import { values } from '$lib/server/form';
-import { lookupsConfigured } from '$lib/server/lookup/sync';
-import { archiveVehicle, deleteVehicle, readVehicleForm, requireVehicle, updateVehicle } from '$lib/server/vehicles';
-import { date, text } from '$lib/server/form';
-import { todayISO } from '$lib/status';
+import { db } from '#lib/server/db.js';
+import { deleteVehicleFiles } from '#lib/server/documents.js';
+import { values } from '#lib/server/form.js';
+import { lookupsConfigured } from '#lib/server/lookup/sync.js';
+import { archiveVehicle, deleteVehicle, readVehicleForm, requireVehicle, updateVehicle } from '#lib/server/vehicles.js';
+import { date, text } from '#lib/server/form.js';
+import { todayISO } from '#lib/status.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params, locals }) => ({

@@ -1,4 +1,4 @@
-import { costSummary } from '$lib/server/costs';
+import { costSummary } from '#lib/server/costs.js';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals, url }) => {

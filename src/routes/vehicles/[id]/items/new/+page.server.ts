@@ -1,7 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { isItemType } from '$lib/items';
-import { values } from '$lib/server/form';
-import { createItem, readItemForm, requireVehicle } from '$lib/server/vehicles';
+import { isItemType } from '#lib/items.js';
+import { values } from '#lib/server/form.js';
+import { createItem, readItemForm, requireVehicle } from '#lib/server/vehicles.js';
 import type { Actions, PageServerLoad } from './$types';
 
 function getType(url: URL): string {

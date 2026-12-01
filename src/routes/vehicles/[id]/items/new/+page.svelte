@@ -1,7 +1,7 @@
 <script lang="ts">
-	import ItemForm from '$lib/components/ItemForm.svelte';
-	import Plate from '$lib/components/Plate.svelte';
-	import { ITEM_TYPES } from '$lib/items';
+	import ItemForm from '#lib/components/ItemForm.svelte';
+	import Plate from '#lib/components/Plate.svelte';
+	import { ITEM_TYPES } from '#lib/items.js';
 
 	let { data, form } = $props();
 </script>

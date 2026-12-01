@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { RECORD_KINDS } from '$lib/history';
-	import { todayISO } from '$lib/status';
-	import type { ServiceRecord } from '$lib/types';
+	import { RECORD_KINDS } from '#lib/history.js';
+	import { todayISO } from '#lib/status.js';
+	import type { ServiceRecord } from '#lib/types.js';
 
 	let {
 		record,

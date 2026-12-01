@@ -1,9 +1,9 @@
-import { ITEM_TYPES } from '$lib/items';
-import { formatDate } from '$lib/format';
-import type { Vehicle } from '$lib/types';
+import { ITEM_TYPES } from '#lib/items.js';
+import { formatDate } from '#lib/format.js';
+import type { Vehicle } from '#lib/types.js';
 import { db } from '../db';
 import { refreshAdvisories } from '../advisories';
-import { classFromTypeApproval } from '$lib/emissions';
+import { classFromTypeApproval } from '#lib/emissions.js';
 import {
 	LookupError,
 	dvlaConfigured,

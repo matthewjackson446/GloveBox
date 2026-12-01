@@ -1,8 +1,8 @@
-import { formatDate, formatMiles } from '$lib/format';
-import { itemTitle } from '$lib/items';
-import { SOON_MILES, describeState, itemState, todayISO, type ItemState } from '$lib/status';
-import type { DriverItem, DueItem } from '$lib/types';
-import { driverItemTitle } from '$lib/drivers';
+import { formatDate, formatMiles } from '#lib/format.js';
+import { itemTitle } from '#lib/items.js';
+import { SOON_MILES, describeState, itemState, todayISO, type ItemState } from '#lib/status.js';
+import type { DriverItem, DueItem } from '#lib/types.js';
+import { driverItemTitle } from '#lib/drivers.js';
 import { db } from '../db';
 import { openAdvisories } from '../advisories';
 import { publicUrl } from '../settings';

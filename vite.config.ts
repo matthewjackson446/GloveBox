@@ -1,9 +1,19 @@
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-	plugins: [tailwindcss(), sveltekit()],
+	plugins: [
+		tailwindcss(),
+		sveltekit({
+			adapter: adapter(),
+			// Self-hosted users reach the app by LAN IP, hostname and reverse-proxy domain,
+			// so a fixed origin doesn't work. We do our own same-host origin check in hooks.server.ts
+			// (and session cookies are SameSite=Lax).
+			csrf: { trustedOrigins: ['*'] }
+		})
+	],
 	test: {
 		include: ['src/**/*.test.ts'],
 		environment: 'node',

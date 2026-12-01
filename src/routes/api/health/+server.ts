@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db.js';
 
 /** Used by the Docker HEALTHCHECK. */
 export function GET() {

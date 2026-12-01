@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { listVehicles } from '$lib/server/vehicles';
+import { listVehicles } from '#lib/server/vehicles.js';
 import type { RequestHandler } from './$types';
 
 /**

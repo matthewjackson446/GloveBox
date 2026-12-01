@@ -1,4 +1,4 @@
-import type { AdvisoryStatus, MotAdvisory } from '$lib/types';
+import type { AdvisoryStatus, MotAdvisory } from '#lib/types.js';
 import { db } from './db';
 
 /**
